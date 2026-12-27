@@ -1,0 +1,101 @@
+/* ============================================================================
+   NoText — Alabaster light theme, structure layer
+   The palette lives in css/tokens.css under [data-theme="light"].
+   This file carries what a token swap cannot: the live-room card, the
+   elevation language, and the surfaces that were transparent-on-black.
+   Dark is untouched: every rule is scoped to [data-theme="light"].
+   ========================================================================== */
+
+/* --- the live room card -----------------------------------------------------
+   On black it was a plum radial wash. On paper it is a white card with the
+   accent as a 2px rule on the leading edge, sitting on shadow instead of on
+   a border. This is the one place the accent shows up as structure. */
+[data-theme="light"] .featured-room-card {
+  background: var(--bg-surface);
+  border: 0;
+  border-left: 2px solid var(--accent-plum);
+  box-shadow: 0 1px 2px rgba(14, 17, 19, 0.10), 0 10px 24px rgba(14, 17, 19, 0.05);
+}
+
+[data-theme="light"] .featured-room-card:hover {
+  background: var(--bg-surface);
+  border-left-color: var(--accent-plum-light);
+  box-shadow: 0 1px 2px rgba(14, 17, 19, 0.10), 0 10px 24px rgba(14, 17, 19, 0.05);
+}
+
+[data-theme="light"] .status-dot { box-shadow: 0 0 0 3px rgba(69, 58, 94, 0.18); }
+
+/* rows sit on the canvas, separated by hairlines, not on a white slab */
+[data-theme="light"] .rooms-row.clickable { background-color: transparent; }
+[data-theme="light"] .rooms-row.clickable:hover { background-color: var(--bg-hover); }
+
+/* --- surfaces ---------------------------------------------------------------
+   Bubbles, avatars, inputs and cards were transparent on black. On paper they
+   are white objects with a soft shadow; the rail's border becomes a shadow so
+   the rail reads as its own plane. */
+[data-theme="light"] .dm-bubble {
+  background-color: var(--bg-surface);
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(14, 17, 19, 0.06);
+}
+
+[data-theme="light"] .dm-row.me .dm-bubble {
+  background-color: var(--accent-plum-soft);
+  border-color: var(--accent-plum-border);
+  box-shadow: none;
+}
+
+[data-theme="light"] .avatar {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="light"] .avatar-stack .avatar { border-color: var(--bg-surface); }
+
+[data-theme="light"] .icon-btn-circle {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="light"] .input-box,
+[data-theme="light"] .select-box,
+[data-theme="light"] .textarea-box,
+[data-theme="light"] .composer-box {
+  background-color: var(--bg-surface);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+[data-theme="light"] .review-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="light"] .icon-rail {
+  border-right-color: transparent;
+  box-shadow: 1px 0 0 var(--border-subtle);
+}
+
+[data-theme="light"] .modal-card { box-shadow: 0 12px 32px rgba(14, 17, 19, 0.16); }
+[data-theme="light"] .modal-backdrop { background-color: rgba(14, 17, 19, 0.32); }
+
+/* --- photography -----------------------------------------------------------
+   The originals are near-black (mean luminance ~0.07), so on paper they have
+   to be re-graded, not scrimmed: a light scrim over a black photo just greys
+   it out. assets/alabaster-hero.png is the duotone between the alabaster paper
+   and its shadow, and in light mode it carries the hero with no wash over it. */
+[data-theme="light"] .landing-hero {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 78% 28%, var(--accent-plum-soft) 0%, transparent 65%),
+    url('../assets/alabaster-hero.png');
+}
+
+[data-theme="light"] .split-visual {
+  background-image: url('../assets/alabaster-hero.png');
+}
+
+[data-theme="light"] .join-visual {
+  background-image: url('../assets/alabaster-hero.png');
+}
+
+[data-theme="light"] .split-visual-caption { color: var(--text-primary); }
