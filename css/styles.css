@@ -127,7 +127,7 @@ a {
 .btn-primary {
   background-color: var(--accent-plum);
   color: var(--text-primary);
-  border-color: rgba(181, 163, 191, 0.32);
+  border-color: var(--accent-plum-border);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -141,13 +141,13 @@ a {
 }
 
 .btn-dark {
-  background-color: var(--bg-obsidian);
-  color: var(--text-primary);
-  border-color: var(--bg-obsidian);
+  background-color: var(--bg-paper);
+  color: var(--text-on-paper);
+  border-color: var(--bg-paper);
 }
 
 .btn-dark:hover:not(:disabled) {
-  background-color: #222220;
+  background-color: var(--bg-paper-hover);
 }
 
 .btn-outline {
@@ -174,7 +174,7 @@ a {
 .btn-danger-outline {
   background-color: transparent;
   color: var(--accent-danger);
-  border-color: rgba(217, 83, 79, 0.35);
+  border-color: color-mix(in srgb, var(--accent-danger) 40%, transparent);
 }
 
 .btn-danger-outline:hover:not(:disabled) {
@@ -216,7 +216,7 @@ a {
 
 .icon-btn-circle:hover {
   border-color: var(--text-primary);
-  background-color: rgba(244, 242, 237, 0.06);
+  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
   transform: translateX(2px);
 }
 
@@ -341,13 +341,13 @@ a {
 .arch-bg {
   position: relative;
   overflow: hidden;
-  background-color: #0b0b0b;
+  background-color: var(--bg-obsidian);
 }
 
 .arch-grid-pattern {
   background-image:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(65deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(155deg, color-mix(in srgb, var(--text-primary) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(65deg, color-mix(in srgb, var(--text-primary) 2.5%, transparent) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
@@ -366,7 +366,7 @@ a {
   justify-content: space-between;
   padding: 22px 48px;
   background: transparent;
-  border-bottom: 1px solid rgba(244, 242, 237, 0.12);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .brand-lockup {
@@ -401,10 +401,10 @@ a {
   justify-content: space-between;
   padding: 0 0 28px;
   border-bottom: 1px solid var(--border-subtle);
-  background-color: #0a0a0a;
+  background-color: var(--bg-obsidian);
   background-image:
-    radial-gradient(ellipse 65% 55% at 78% 28%, rgba(102, 86, 111, 0.22) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(10, 10, 10, 0.42) 0%, rgba(10, 10, 10, 0.25) 45%, rgba(10, 10, 10, 0.84) 100%),
+    radial-gradient(ellipse 65% 55% at 78% 28%, var(--accent-plum-soft) 0%, transparent 65%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-obsidian) 42%, transparent) 0%, color-mix(in srgb, var(--bg-obsidian) 25%, transparent) 45%, color-mix(in srgb, var(--bg-obsidian) 84%, transparent) 100%),
     url('../assets/hero-facade.png');
   background-size: cover;
   background-position: center;
@@ -475,7 +475,7 @@ a {
   justify-content: space-between;
   margin: 0 48px;
   padding-top: 20px;
-  border-top: 1px solid rgba(244, 242, 237, 0.12);
+  border-top: 1px solid var(--border-subtle);
 }
 
 /* Section 01: Premise */
@@ -522,9 +522,9 @@ a {
   flex-direction: column;
   justify-content: flex-end;
   padding: 48px;
-  background-color: #0e0e0e;
+  background-color: var(--bg-rail);
   background-image:
-    linear-gradient(180deg, rgba(10, 10, 10, 0.12) 0%, rgba(10, 10, 10, 0.72) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-obsidian) 12%, transparent) 0%, color-mix(in srgb, var(--bg-obsidian) 72%, transparent) 100%),
     url('../assets/corridor-brutalist.png');
   background-size: cover;
   background-position: center;
@@ -829,7 +829,7 @@ a {
   position: relative;
   border: 1px solid var(--accent-plum-border);
   background:
-    radial-gradient(circle at 86% 24%, rgba(102, 86, 111, 0.2) 0%, transparent 58%),
+    radial-gradient(circle at 86% 24%, var(--accent-plum-soft) 0%, transparent 58%),
     var(--bg-surface);
   padding: 36px 40px;
   margin-bottom: 52px;
@@ -844,7 +844,9 @@ a {
 
 .featured-room-card:hover {
   border-color: var(--accent-plum-light);
-  background-color: #141315;
+  background:
+    radial-gradient(circle at 86% 24%, var(--accent-plum-soft) 0%, transparent 58%),
+    var(--bg-elevated);
 }
 
 .featured-watermark {
@@ -854,7 +856,7 @@ a {
   width: 260px;
   height: 260px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(102, 86, 111, 0.28);
+  border: 1px solid var(--accent-plum-border);
   pointer-events: none;
 }
 
@@ -870,7 +872,7 @@ a {
   height: 6px;
   border-radius: var(--radius-full);
   background-color: var(--accent-plum-light);
-  box-shadow: 0 0 0 3px rgba(102, 86, 111, 0.22);
+  box-shadow: 0 0 0 3px var(--accent-plum-soft);
 }
 
 .featured-room-title {
@@ -1257,7 +1259,7 @@ a {
 }
 
 .segmented-btn.active .segmented-sub {
-  color: rgba(247, 246, 242, 0.78);
+  color: color-mix(in srgb, var(--text-primary) 78%, transparent);
 }
 
 .toggle-card {
@@ -1364,9 +1366,9 @@ a {
   flex-direction: column;
   justify-content: space-between;
   padding: 32px 40px;
-  background-color: #0e0e0e;
+  background-color: var(--bg-rail);
   background-image:
-    linear-gradient(180deg, rgba(10, 10, 10, 0.25) 0%, rgba(10, 10, 10, 0.62) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-obsidian) 25%, transparent) 0%, color-mix(in srgb, var(--bg-obsidian) 62%, transparent) 100%),
     url('../assets/corridor-brutalist.png');
   background-size: cover;
   background-position: center;
@@ -1534,7 +1536,7 @@ a {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(circle at 0% 0%, rgba(102, 86, 111, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 0% 0%, var(--accent-plum-soft) 0%, transparent 52%),
     var(--bg-rail);
   overflow-y: auto;
 }
@@ -1679,7 +1681,7 @@ a {
 
 .topbar-mini-fill {
   height: 100%;
-  background: linear-gradient(90deg, rgba(102, 86, 111, 0.12) 0%, rgba(102, 86, 111, 0.78) 82%, rgba(102, 86, 111, 0.25) 100%);
+  background: linear-gradient(90deg, var(--accent-plum-soft) 0%, var(--accent-plum) 82%, var(--accent-plum-border) 100%);
   transition: width 0.5s ease;
 }
 
@@ -1694,7 +1696,7 @@ a {
 .room-warning-bar {
   padding: 10px 28px;
   border-bottom: 1px solid var(--border-subtle);
-  background: linear-gradient(90deg, rgba(102, 86, 111, 0.16) 0%, var(--bg-surface) 65%);
+  background: linear-gradient(90deg, var(--accent-plum-soft) 0%, var(--bg-surface) 65%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1770,7 +1772,7 @@ a {
 }
 
 .chat-msg:hover {
-  background-color: rgba(244, 242, 237, 0.025);
+  background-color: color-mix(in srgb, var(--text-primary) 3%, transparent);
 }
 
 .chat-msg-body {
@@ -1959,7 +1961,7 @@ a {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, rgba(102, 86, 111, 0.1) 0%, rgba(102, 86, 111, 0.85) 85%, rgba(102, 86, 111, 0.35) 100%);
+  background: linear-gradient(90deg, var(--accent-plum-soft) 0%, var(--accent-plum) 85%, var(--accent-plum-border) 100%);
   transition: width 0.4s ease;
 }
 
@@ -1970,9 +1972,9 @@ a {
   width: 20px;
   height: 20px;
   border-radius: var(--radius-full);
-  background-color: #161418;
-  border: 1px solid rgba(102, 86, 111, 0.65);
-  color: #9b88a6;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--accent-plum-border);
+  color: var(--accent-plum-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2121,7 +2123,7 @@ a {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background-color: rgba(5, 5, 5, 0.78);
+  background-color: color-mix(in srgb, var(--bg-obsidian) 78%, transparent);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -2132,7 +2134,7 @@ a {
 .modal-card {
   width: 100%;
   max-width: 480px;
-  background-color: #0e0e0e;
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   padding: 32px;
   position: relative;
@@ -2202,7 +2204,7 @@ a {
   font-size: 12.5px;
   font-weight: 500;
   border: 1px solid var(--border-on-paper);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 32px var(--border-strong);
 }
 
 /* ==========================================================================
@@ -2520,7 +2522,7 @@ a {
 .call-stage {
   padding: 16px 28px;
   border-bottom: 1px solid var(--border-subtle);
-  background: linear-gradient(180deg, rgba(102, 86, 111, 0.14) 0%, var(--bg-surface) 100%);
+  background: linear-gradient(180deg, var(--accent-plum-soft) 0%, var(--bg-surface) 100%);
   flex-shrink: 0;
 }
 
@@ -2572,7 +2574,7 @@ a {
   left: 8px;
   bottom: 6px;
   padding: 2px 6px;
-  background-color: rgba(8, 8, 8, 0.78);
+  background-color: color-mix(in srgb, var(--bg-obsidian) 78%, transparent);
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--text-soft);
@@ -2666,7 +2668,7 @@ a {
 
 .template-browser-card:hover {
   border-color: var(--accent-plum-border);
-  background-color: #141316;
+  background-color: var(--bg-elevated);
 }
 
 .template-card-head {
@@ -2805,3 +2807,50 @@ a {
     display: none;
   }
 }
+
+/* ==========================================================================
+   ALABASTER LIGHT THEME ASSET & CONTRAST RULES
+   ========================================================================== */
+
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .segmented-btn.active,
+[data-theme="light"] .duration-btn.active,
+[data-theme="light"] .category-pill.active {
+  color: var(--text-on-paper);
+}
+
+[data-theme="light"] .segmented-btn.active .segmented-sub {
+  color: var(--text-on-paper-muted);
+}
+
+[data-theme="light"] .landing-hero {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 78% 28%, var(--accent-plum-soft) 0%, transparent 65%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-obsidian) 42%, transparent) 0%, color-mix(in srgb, var(--bg-obsidian) 22%, transparent) 45%, color-mix(in srgb, var(--bg-obsidian) 88%, transparent) 100%),
+    url('../assets/hero-facade-light.png');
+}
+
+[data-theme="light"] .split-visual {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-obsidian) 12%, transparent) 0%, color-mix(in srgb, var(--bg-obsidian) 78%, transparent) 100%),
+    url('../assets/corridor-brutalist-light.png');
+}
+
+[data-theme="light"] .join-visual {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-obsidian) 25%, transparent) 0%, color-mix(in srgb, var(--bg-obsidian) 72%, transparent) 100%),
+    url('../assets/corridor-brutalist-light.png');
+}
+
+[data-theme="light"] .featured-room-card {
+  box-shadow: 0 12px 32px var(--border-subtle);
+}
+
+[data-theme="light"] .rooms-row.clickable {
+  background-color: var(--bg-surface);
+}
+
+[data-theme="light"] .rooms-row.clickable:hover {
+  background-color: var(--bg-hover);
+}
+

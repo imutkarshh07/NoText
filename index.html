@@ -12,6 +12,15 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('notext_theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
@@ -33,6 +42,7 @@
         <div class="landing-nav-links">
           <a href="#how-it-works">Method</a>
           <a href="#different-default">Privacy</a>
+          <button type="button" class="btn btn-outline btn-sm" data-theme-toggle aria-label="Switch theme">☀ Alabaster</button>
           <button class="btn btn-outline btn-sm" data-nav="workspace">Enter app</button>
         </div>
       </nav>
@@ -144,7 +154,7 @@
 
     <section class="landing-cta">
       <div class="cta-mark-wrap">
-        <svg width="240" height="240" viewBox="0 0 24 24" fill="#0a0a0a" aria-hidden="true">
+        <svg width="240" height="240" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <circle cx="6.5" cy="6.5" r="4.5" />
           <rect x="13" y="2" width="9" height="9" />
           <polygon points="12,13 22,22 2,22" />
@@ -245,7 +255,8 @@
         </button>
       </nav>
 
-      <div class="rail-bottom">
+      <div class="rail-bottom" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <button type="button" class="icon-btn" data-theme-toggle data-theme-icon-only="true" title="Switch to Alabaster light theme" aria-label="Switch theme">☀</button>
         <button type="button" class="avatar avatar-lg" id="rail-profile-btn" data-nav="profile" title="Profile & Account">YK</button>
       </div>
     </aside>
@@ -304,7 +315,7 @@
         <footer class="privacy-note">
           <div></div>
           <div class="privacy-note-box">
-            <svg width="32" height="18" viewBox="0 0 36 20" fill="none" stroke="#5c5b58" stroke-width="1.2">
+            <svg width="32" height="18" viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.2" style="color:var(--text-muted);">
               <circle cx="9" cy="10" r="8" />
               <rect x="17" y="2" width="16" height="16" />
             </svg>
@@ -1041,6 +1052,7 @@
             </div>
             <div class="topbar-timer-val" id="room-topbar-timer">01:42:14</div>
           </div>
+          <button type="button" class="icon-btn" data-theme-toggle data-theme-icon-only="true" title="Switch to Alabaster light theme" aria-label="Switch theme">☀</button>
           <button type="button" class="icon-btn" id="room-call-btn" title="Join room meeting call">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
               <polygon points="23 7 16 12 23 17 23 7" />

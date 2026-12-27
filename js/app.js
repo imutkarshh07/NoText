@@ -1600,6 +1600,40 @@
     }
   }, 1000);
 
+  // Initialize Theme Toggle (Default: dark, Optional: light "Alabaster")
+  function syncThemeToggles() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const targetLabel = isLight ? '☾ Obsidian' : '☀ Alabaster';
+    const targetIcon = isLight ? '☾' : '☀';
+    const targetTitle = isLight ? 'Switch to Obsidian dark theme' : 'Switch to Alabaster light theme';
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.title = targetTitle;
+      btn.setAttribute('aria-label', targetTitle);
+      if (btn.getAttribute('data-theme-icon-only') === 'true') {
+        btn.textContent = targetIcon;
+      } else {
+        btn.textContent = targetLabel;
+      }
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('[data-theme-toggle]');
+    if (!toggleBtn) return;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('notext_theme', 'dark'); } catch {}
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      try { localStorage.setItem('notext_theme', 'light'); } catch {}
+    }
+    syncThemeToggles();
+  });
+
+  syncThemeToggles();
+
   // Initialize on Landing View
   navigate('landing');
 })();
